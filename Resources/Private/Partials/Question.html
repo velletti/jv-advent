@@ -23,7 +23,7 @@
 										</div>
 									</div>
 
-									<div class="clearfix">&nbsp;<span style="display:none;">{question.promptInjection}</span></div>
+									<div class="clearfix">&nbsp;<span style="display:none;"><f:format.stripTags>{question.promptInjection}</f:format.stripTags></span></div>
 									<div id="tx_jvadvent_showanswers" class="row {settings.hideAgb}" >
 										<span class="col-xs-push-1 col-xs-2 col-md-1">
 											<input type="checkbox" value="y" name="tx_jvadvent_calendar[accepted]" onClick="jQuery('#tx_jvadvent_answers').removeClass('hide');jQuery('#tx_jvadvent_showanswers').addClass('hide');">

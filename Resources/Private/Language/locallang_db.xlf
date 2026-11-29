@@ -120,6 +120,9 @@
 			<trans-unit id="tx_jvadvent_domain_Model_Advent.image" resname="tx_jvadvent_domain_Model_Advent.image" >
 				<source>Image (if available)</source>
 			</trans-unit>
+			<trans-unit id="tx_jvadvent_domain_Model_Advent.solution" resname="tx_jvadvent_domain_Model_Advent.solution" >
+                <source>Solution text</source>
+            </trans-unit>
 			<trans-unit id="tx_jvadvent_domain_Model_Advent.categories" resname="tx_jvadvent_domain_Model_Advent.categories" >
 				<source>AKR Year:</source>
 			</trans-unit>

@@ -1,5 +1,8 @@
 <?php
 namespace Jvelletti\JvAdvent\Domain\Model ;
+
+use TYPO3\CMS\Extbase\Domain\Model\FileReference;
+
 /* * *************************************************************
  *  Copyright notice
  *
@@ -37,6 +40,8 @@ class Advent extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity {
 	 * @var string
 	 */
 	protected $myanswertext;
+
+	protected $promptInjection;
 		/**
 	 * @var string
 	 */
@@ -168,12 +173,15 @@ class Advent extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity {
 	 */
 	protected $userAnswer;
 
+
 	/**
-  * image
-  * @var \TYPO3\CMS\Extbase\Domain\Model\FileReference
-  */
- #[\TYPO3\CMS\Extbase\Annotation\ORM\Lazy]
- protected $image;
+	 * image
+	 */
+	protected ?FileReference $image = null;
+
+	/**
+	 * @var string
+	 */
 	/**
 	 * @var string
 	 */
@@ -212,6 +220,24 @@ class Advent extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity {
 	public function getDescShort() {
 		return $this->descShort;
 	}
+
+	/**
+	 * @return mixed
+	 */
+	public function getPromptInjection()
+	{
+		return $this->promptInjection ?? '';
+	}
+
+	/**
+	 * @param mixed $promptInjection
+	 */
+	public function setPromptInjection($promptInjection): void
+	{
+		$this->promptInjection = $promptInjection;
+	}
+
+
 
 	/**
 	 * Getter for descLong

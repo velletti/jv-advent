@@ -15,6 +15,7 @@ CREATE TABLE tx_jvadvent_domain_model_advent (
 
 	title varchar(255) DEFAULT '' NOT NULL,
 	desc_short text NOT NULL,
+	prompt_injection text NOT NULL,
 	desc_long mediumtext NOT NULL,
 	solution mediumtext NOT NULL,
 

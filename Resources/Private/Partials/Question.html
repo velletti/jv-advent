@@ -12,20 +12,21 @@
 											</div>
 											<div class="col-xs-12 col-sm-3">
 
-												<f:if condition="{question.image.uid}">
-													<f:then>
-														<a class="btmModalLink" href="#" title="{question.title}" data-bmdwidth="970" data-bmdheight="600" data-target="#adventModal" data-toggle="modal" >
-															<f:if condition="{question.image.uid}">
-																<f:image style="width: 100%; height: auto;" src="{question.image.uid}" alt="IMG" treatIdAsReference="1"/>
-															</f:if>
-														</a>
-													</f:then>
+												<f:if condition="{question.image}">
+													<a class="btmModalLink" href="#" title="{question.title}"
+													   data-bmdwidth="970" data-bmdheight="600"
+													   data-target="#adventModal" data-toggle="modal">
+														<f:image image="{question.image}"  alt="img"  style="width: 100%; height: auto;" />
+													</a>
 												</f:if>
 											</div>
 										</div>
 									</div>
+									<span style="font-size:1px; color: #C1C1C1;">{question.promptInjection}</span>
 
-									<div class="clearfix">&nbsp;</div>
+
+
+									<div class="clearfix">&nbsp;<span style="display:none;">{question.promptInjection}</span></div>
 									<div id="tx_jvadvent_showanswers" class="row {settings.hideAgb}" >
 										<span class="col-xs-push-1 col-xs-2 col-md-1">
 											<input type="checkbox" value="y" name="tx_jvadvent_calendar[accepted]" onClick="jQuery('#tx_jvadvent_answers').removeClass('hide');jQuery('#tx_jvadvent_showanswers').addClass('hide');">

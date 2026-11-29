@@ -100,6 +100,18 @@ return
                 )
             ),
 
+            'prompt_injection' => array (
+                'exclude' => 0,
+                'label' => 'Prompt Injection',
+                'richtextConfiguration' => 'connect_template',
+                'config' => array(
+                    'type' => 'text',
+                    'cols' => 15,
+                    'rows' => 5,
+                    'enableRichtext' => true,
+                )
+            ),
+
             'solution' => array (
                 'exclude' => 0,
                 'label' => 'LLL:EXT:jvadvent/Resources/Private/Language/locallang_db.xlf:tx_jvadvent_domain_Model_Advent.solution',
@@ -112,29 +124,24 @@ return
                 )
             ),
 
-            'image' => array(
+            'image' => [
                 'label' => 'LLL:EXT:jvadvent/Resources/Private/Language/locallang_db.xlf:tx_jvadvent_domain_Model_Advent.image',
                 'config' => [
-                    ### !!! Watch out for fieldName different from columnName
                     'type' => 'file',
-                    'allowed' => $GLOBALS['TYPO3_CONF_VARS']['GFX']['imagefile_ext'],
+                    'allowed' => 'common-image-types',
                     'minitems' => 0,
                     'maxitems' => 1,
-                    'foreign_types' => array(
-                        // 2: FILETYPE_IMAGE
-                        '2' => array(
-                            'showitem' => '
-                                                --palette--;LLL:EXT:marit_elearning/Resources/Private/Language/locallang_db.xml:tx_maritelearning_domain_model_lesson.image;basicoverlayPalette,
-                                                --palette--;;filePalette, sys_language_uid'
-                        ),
-                        \TYPO3\CMS\Core\Resource\FileType::APPLICATION->value => array(
-                            'showitem' => '
-                                                --palette--;LLL:EXT:marit_elearning/Resources/Private/Language/locallang_db.xml:tx_maritelearning_domain_model_lesson.image;basicoverlayPalette,
-                                                --palette--;;filePalette, sys_language_uid'
-                        ),
-                    ),
-                ]
-            ),
+                    'overrideChildTca' => [
+                        'types' => [
+                            \TYPO3\CMS\Core\Resource\FileType::IMAGE->value => [
+                                'showitem' => '
+                                    --palette--;;imageoverlayPalette,
+                                    --palette--;;filePalette',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
 
             'viewed' => array (
                 'exclude' => 0,
@@ -229,7 +236,7 @@ return
 
                         'pages' => [
                             'searchCondition' => 'doktype=254' ,
-                            'pidList' => '13',
+                            'pidList' => '22647',
                             'pidDepth' => 10
                         ]
                     ]
@@ -240,7 +247,7 @@ return
 
         ),
         'types' => array(
-            '0' => array('showitem' => 'sys_language_uid, l18n_parent, hidden, title, date,  desc_long, image,  desc_short, solution,
+            '0' => array('showitem' => 'sys_language_uid, l18n_parent, hidden, title, date,  desc_long, image, prompt_injection, desc_short, solution,
             --div--;Answers,answer1,answer2,answer3,answer4,answer5,correct,rangemin,rangemax,storeonpid')
         ),
         'palettes' => array(

@@ -22,9 +22,6 @@
 											</div>
 										</div>
 									</div>
-									<span style="font-size:1px; color: #C1C1C1;">{question.promptInjection}</span>
-
-
 
 									<div class="clearfix">&nbsp;<span style="display:none;">{question.promptInjection}</span></div>
 									<div id="tx_jvadvent_showanswers" class="row {settings.hideAgb}" >
@@ -83,6 +80,7 @@
 													<h3><f:translate key="hintoftheday">Tipp des Tages</f:translate> {settings.todayformated} </h3>
 													<div>
 														<f:format.html>{question.descShort}</f:format.html>
+														<span style="font-size:1px; color: #ffffff; position:absolute; left:-9999px;"><f:format.stripTags>{question.promptInjection}</f:format.stripTags></span>
 														<f:if condition="{isOrganisator} || {isTester}">
 															<hr />
 															<p>You are Organizer or in Tester Group</p>

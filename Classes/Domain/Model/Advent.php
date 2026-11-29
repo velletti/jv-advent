@@ -41,7 +41,7 @@ class Advent extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity {
 	 */
 	protected $myanswertext;
 
-	protected $promptInjection;
+	protected string $promptInjection;
 		/**
 	 * @var string
 	 */

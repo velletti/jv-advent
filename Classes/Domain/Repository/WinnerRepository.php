@@ -39,7 +39,14 @@ class WinnerRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
 		$query = $this->createQuery();
 		$query->getQuerySettings()->setRespectSysLanguage(false);
         $query->matching(
-            $query->equals('advent_uid', $year)
+            $query->logicalAnd(
+                $query->equals('advent_uid', $year) ,
+                $query->logicalNot(
+                    $query->in('feuser_uid', [353])
+                )
+            )
+
+
         );
         $query->setLimit($limit);
         $query->setOrderings(['points' => \TYPO3\CMS\Extbase\Persistence\QueryInterface::ORDER_DESCENDING ,

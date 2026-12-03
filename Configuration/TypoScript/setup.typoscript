@@ -13,7 +13,7 @@ plugin.tx_jvadvent {
 
 		// See Extension template !!! will be overwritten at the end of the Advent game
 		maxDaysInFuture = 1
-		winnerPerPageCount = 10
+		winnerPerPageCount = 50
 		testerGroup = 6
 		organizerGroup = 6
 		year = 2026

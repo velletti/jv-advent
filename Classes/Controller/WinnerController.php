@@ -54,7 +54,7 @@ class WinnerController extends BaseController {
 	public function listAction( ): \Psr\Http\Message\ResponseInterface {
 		//default values
 		$this->settingsHelper( ) ;
-		$winners =  $this->winnerRepository->getWinnerlist($this->settings['year'], (int)($this->settings['winnerPerPageCount'] ?? 10) ) ;
+		$winners =  $this->winnerRepository->getWinnerlist($this->settings['year'], (int)($this->settings['winnerPerPageCount'] ?? 50) ) ;
 
 		$this->view->assign('winners', $winners);
 

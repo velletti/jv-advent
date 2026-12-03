@@ -31,10 +31,10 @@
 											<div class="p-2">
 												<f:if condition="{feUser.imagesrc}">
 													<f:then>
-														<f:image width="100" height="100" src="/{feUser.imagesrc}" alt="IMG" class="img-thumbnail rounded-circle mr-1"></f:image>
+														<f:image style="max-width:100%; height:auto;" width="100" height="100" src="/{feUser.imagesrc}" alt="IMG" class="img-thumbnail rounded-circle mr-1"></f:image>
 													</f:then>
 													<f:else>
-														<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24" fill="none">
+														<svg xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;"  width="100" height="100" viewBox="0 0 24 24" fill="none">
 															<circle cx="12" cy="12" r="11.25" stroke="#D1D1D1" stroke-width="1.0"/>
 															<circle cx="12" cy="6.25" r="2.5" stroke="#D1D1D1" stroke-width="1.0"/>
 															<path d="M6.46893 17.9243C6.38443 17.8442 6.313 17.7731 6.25512 17.7135C6.3767 14.3111 8.65455 11.25 12 11.25C15.3455 11.25 17.6233 14.3111 17.7449 17.7135C17.687 17.7731 17.6156 17.8442 17.5311 17.9243C17.2589 18.1821 16.8546 18.5289 16.334 18.876C15.2899 19.572 13.8082 20.25 12 20.25C10.1918 20.25 8.71013 19.572 7.66603 18.876C7.14544 18.5289 6.74106 18.1821 6.46893 17.9243Z" stroke="#c1c1c1" stroke-width="1.2"/>
@@ -99,6 +99,8 @@
 
 								</f:for>
 							</div>
+							<f:render section="percentage" arguments="{winners: winners, settings: settings}"></f:render>
+
 							<f:if condition="{isOrganizer}">
 								<br>
 								<div class="alert alert-warning mb-0" role="alert" data-toggle="collapse" data-target="#jvadventcsv">
@@ -118,6 +120,8 @@
 					<f:else>
 						<p><f:translate key="tx_jvadvent_domain_model_winner.winners_hidden">List is visible after the end date!</f:translate></p>
 						<f:render partial="BeforeEnddate" arguments="{_all}"></f:render>
+						<f:render section="percentage" arguments="{winners: winners, settings: settings}"></f:render>
+
 					</f:else>
 				</f:if>
 
@@ -128,3 +132,26 @@
 		<p> no Winners found</p>
 	</f:else>
 </f:if>
+<f:section name="percentage">
+	<f:if condition="{winners}">
+		<f:variable name="distribution" value="{advent:pointsDistribution(winners: winners)}" />
+		<f:if condition="{distribution.total}">
+			<f:asset.css identifier="jvadvent-winner-percentage" href="EXT:jvadvent/Resources/Public/Css/winner-percentage.css" />
+			<div class="jvadvent-percentage my-4">
+				<h3 class="text-center">Punkteverteilung</h3>
+				<p class="text-center"><b>Top {distribution.total}</b> aller Teilnehmer = 100 %</p>
+				<div class="jvadvent-percentage__content">
+					<div class="jvadvent-percentage__chart" style="background: {distribution.gradient};" role="img" aria-label="Punkteverteilung aller {distribution.total} Teilnehmer. Details stehen in der Legende."></div>
+					<ul class="jvadvent-percentage__legend" aria-label="Legende zur Punkteverteilung">
+						<f:for each="{distribution.groups}" as="group">
+							<li>
+								<span class="jvadvent-percentage__swatch" style="background-color: {group.color};" aria-hidden="true"></span>
+								<span><strong>{group.points} Punkte:</strong> {group.count} Teilnehmer (<f:format.number decimals="2" decimalSeparator="," thousandsSeparator=".">{group.percentage}</f:format.number> %)</span>
+							</li>
+						</f:for>
+					</ul>
+				</div>
+			</div>
+		</f:if>
+	</f:if>
+</f:section>

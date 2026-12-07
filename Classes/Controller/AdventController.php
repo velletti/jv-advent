@@ -70,7 +70,7 @@ class AdventController extends BaseController {
         if ( $this->request->hasArgument('addDate') ) {
             $adddate = intval( $this->request->getArgument('addDate') ) ;
             // Neu : nur noch positive werte und adddate 3 liefert den 3.12. statt wie früher 4.12
-            $adddate = min( max(0 ,  $adddate -1 ) , 24 );
+            $adddate = min( max( -1,  $adddate -1 ) , 24 );
         } else {
 
             if ( $this->request->hasArgument('single') ) {
@@ -79,7 +79,7 @@ class AdventController extends BaseController {
                     $adddate = intval($adddate_arr['addDate'] ??  $adddate_arr['adddate'] );
                 }
                 // Neu : nur noch positive werte und adddate 3 liefert den 3.12. statt wie früher 4.12
-                $adddate = min( max(0 ,  $adddate -1 ) , 24 );
+                $adddate = min( max(-1 ,  $adddate -1 ) , 24 );
 
             } else {
                 $adddate = intval( date("d" )) -1  ;

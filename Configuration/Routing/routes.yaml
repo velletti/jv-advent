@@ -12,5 +12,5 @@ routeEnhancers:
     aspects:
       addDate:
         type: StaticRangeMapper
-        start: "1"
+        start: "0"
         end: "24"

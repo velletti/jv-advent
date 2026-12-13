@@ -3,6 +3,8 @@ namespace Jvelletti\JvAdvent\Controller;
 
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\Context\Context;
+use TYPO3\CMS\Core\Cache\CacheManager;
+use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 use Allplan\AllplanTools\Utility\TyposcriptUtility;
 /* * *************************************************************
  *  Copyright notice
@@ -54,12 +56,40 @@ class WinnerController extends BaseController {
 	public function listAction( ): \Psr\Http\Message\ResponseInterface {
 		//default values
 		$this->settingsHelper( ) ;
-		$winners =  $this->winnerRepository->getWinnerlist($this->settings['year'], (int)($this->settings['winnerPerPageCount'] ?? 50) ) ;
+		$limit = (int)($this->settings['winnerPerPageCount'] ?? 50);
+		$configuration = $this->configurationManager->getConfiguration(ConfigurationManagerInterface::CONFIGURATION_TYPE_FRAMEWORK);
+		$cacheContext = [
+			'year' => (int)$this->settings['year'],
+			'limit' => $limit,
+			'page' => $this->pid,
+			'storagePid' => $configuration['persistence']['storagePid'] ?? '0',
+			'groups' => $this->context->getPropertyFromAspect('frontend.user', 'groupIds', []),
+			'workspace' => $this->context->getPropertyFromAspect('workspace', 'id', 0),
+		];
+		$cache = GeneralUtility::makeInstance(CacheManager::class)->getCache('hash');
+		$cacheIdentifier = 'advent-winners-' . $this->context->getPropertyFromAspect('language', 'id', 0);
+		$cachedJson = $cache->get($cacheIdentifier);
+		$cachedData = $cachedJson !== false ? json_decode($cachedJson, true, 512, JSON_THROW_ON_ERROR) : null;
+		if (is_array($cachedData) && ($cachedData['context'] ?? null) === $cacheContext && isset($cachedData['winners']) && is_array($cachedData['winners'])) {
+			$winners = $cachedData['winners'];
+		} else {
+			$winners = [];
+			foreach ($this->winnerRepository->getWinnerlist($this->settings['year'], $limit) as $winner) {
+				$winners[] = [
+					'feuserUid' => $winner->getFeuserUid(),
+					'email' => $winner->getEmail(),
+					'points' => $winner->getPoints(),
+					'subpoints' => $winner->getSubpoints(),
+					'count' => $winner->getCount(),
+				];
+			}
+			$cache->set($cacheIdentifier, json_encode(['context' => $cacheContext, 'winners' => $winners], JSON_THROW_ON_ERROR), [], 12 * 60 * 60);
+		}
 
 		$this->view->assign('winners', $winners);
 
 
-		$this->view->assign('count', $winners->count() );
+		$this->view->assign('count', count($winners) );
 		if ( $this->settings['afterenddate'] ) {
 			$this->settings['showtotal'] = 1 ;
 		}

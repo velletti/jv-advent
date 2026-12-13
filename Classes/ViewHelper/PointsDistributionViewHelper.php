@@ -16,7 +16,7 @@ class PointsDistributionViewHelper extends AbstractViewHelper
         $counts = [];
         $total = 0;
         foreach ($this->arguments['winners'] as $winner) {
-            $points = (int)$winner->getPoints();
+            $points = (int)(is_array($winner) ? $winner['points'] : $winner->getPoints());
             $counts[$points] = ($counts[$points] ?? 0) + 1;
             ++$total;
         }

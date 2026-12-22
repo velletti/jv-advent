@@ -70,17 +70,23 @@ class WinnerController extends BaseController {
 		$cacheIdentifier = 'advent-winners-' . $this->context->getPropertyFromAspect('language', 'id', 0);
 		$cachedJson = $cache->get($cacheIdentifier);
 		$cachedData = $cachedJson !== false ? json_decode($cachedJson, true, 512, JSON_THROW_ON_ERROR) : null;
+
+        $wunschTime = mktime( 0 , 0 , 0 , 11 , 30  , $this->settings['year'])  ;
+
 		if (is_array($cachedData) && ($cachedData['context'] ?? null) === $cacheContext && isset($cachedData['winners']) && is_array($cachedData['winners'])) {
 			$winners = $cachedData['winners'];
 		} else {
 			$winners = [];
 			foreach ($this->winnerRepository->getWinnerlist($this->settings['year'], $limit) as $winner) {
+
+                $wunsch = $this->userRepository->findAnswer($winner->getFeuserUid(), $wunschTime , $this->settings['year']);
 				$winners[] = [
 					'feuserUid' => $winner->getFeuserUid(),
 					'email' => $winner->getEmail(),
 					'points' => $winner->getPoints(),
 					'subpoints' => $winner->getSubpoints(),
 					'count' => $winner->getCount(),
+                    'wunsch' =>  ( $wunsch[0] ? $wunsch[0]->getAnswerUid() : 0 )  ,
 				];
 			}
 			$cache->set($cacheIdentifier, json_encode(['context' => $cacheContext, 'winners' => $winners], JSON_THROW_ON_ERROR), [], 12 * 60 * 60);

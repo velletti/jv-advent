@@ -18,10 +18,13 @@
 						<f:if condition="{winners}">
 							<div class="row ">
 								<f:variable name="feUsers" value="" />
+								<f:variable name="maxUser" value="20" />
+								<f:if condition="{settings.winnerPerPageCount} > 0"><f:variable name="maxUser" value="{settings.winnerPerPageCount}" /></f:if>
 								<f:for each="{winners}" as="winner" iteration="iteration">
 									<f:variable name="feUser" value="{advent:feUser(uid: winner.feuserUid)}" />
 									<f:variable name="feUsers">{feUsers}
 {winner.feuserUid},{winner.email},{feUser.firstname},{feUser.lastname},{winner.points},{winner.subpoints},{winner.count},{winner.wunsch}</f:variable>
+
 									<f:if condition="{iteration.index} < 10">
 										<div class="col-xs-3 col-md-2 equalHeight text-right">
 											<div class="p-2">

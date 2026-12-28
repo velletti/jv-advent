@@ -3,6 +3,13 @@
 		<div class="tx_jvadvent_question">
 			<f:if condition="{isTester} || {isOrganizer}">
 				<f:then>
+					<f:if condition="{settings.afterenddate}">
+						<f:then>
+							<div style="display:block;">
+								<f:render partial="AfterEnddate" arguments="{_all}"></f:render>
+							</div>
+						</f:then>
+					</f:if>
 					<f:render partial="Adddate" arguments="{isTester: isTester, isOrganisator: isOrganisator}"/>
 				
 					<f:render partial="Question" arguments="{question: question, settings: settings, adventscat:adventscat,isTester: isTester,isOrganisator: isOrganisator, mypid: mypid}"/>
@@ -18,7 +25,7 @@
 							<f:if condition="{settings.afterenddate}">
 								<f:then>
 								<div style="display:block;"> 
-									<<f:render partial="AfterEnddate" arguments="{_all}"></f:render>
+									<f:render partial="AfterEnddate" arguments="{_all}"></f:render>
 								</div>	
 								</f:then>	
 								<f:else>	
@@ -41,10 +48,10 @@
 	</f:then>
 	<f:else>
 		<f:render partial="Adddate" arguments="{isTester: isTester, isOrganizer: isOrganisator}"/>
-
-		<p><h3>
+		<h3>
 			<f:translate key="no_questions">Definitions of Question is missing</f:translate>
-			</h3>
+		</h3>
+		<p>
 			Startdate settings: {settings.startDate}<br/>
 			Question as Intval: {settings.today}<br/>
 			Question formated : {settings.todayformated}<br/>

@@ -6,3 +6,8 @@ services:
 
   Jvelletti\JvAdvent\:
     resource: '../Classes/*'
+
+  Jvelletti\JvAdvent\Command\UpdateAdventCommand:
+    tags:
+      - name: 'console.command'
+        command: 'jvelletti:updateadvent'

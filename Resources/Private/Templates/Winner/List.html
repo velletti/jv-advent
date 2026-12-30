@@ -44,18 +44,19 @@
 
 										</div>
 										<div class="col-xs-9  col-md-4 equalHeight border rounded p-2 shadow row">
-											<f:if condition="{feUser.link}">
-												<f:then>
-													<a href="{feUser.link}">
-														<h3 class="px-1">{feUser.firstname} <f:format.crop maxCharacters="1" append=".">{feUser.lastname}</f:format.crop>, {feUser.city} </h3>
-													</a>
 
-												</f:then>
-												<f:else>
-													<h3 class="px-1">{feUser.firstname} <f:format.crop maxCharacters="1" append=".">{feUser.lastname}</f:format.crop>, {feUser.city} </h3>
+												<f:if condition="{feUser.link}">
+													<f:then>
+														<a href="{feUser.link}">
+															<h3 class="px-1">{feUser.firstname} <f:format.crop maxCharacters="1" append=".">{feUser.lastname}</f:format.crop>, {feUser.city} | {winner.title}</h3>
+														</a>
 
-												</f:else>
-											</f:if>
+													</f:then>
+													<f:else>
+														<h3 class="px-1">{feUser.firstname} <f:format.crop maxCharacters="1" append=".">{feUser.lastname}</f:format.crop>, {feUser.city} | {winner.title}</h3>
+
+													</f:else>
+												</f:if>
 
 											<f:if condition="{feUser.icons}">
 												<div class="col-xs-12 mb-2">

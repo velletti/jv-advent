@@ -77,6 +77,7 @@ class WinnerController extends BaseController {
 			$winners = $cachedData['winners'];
 		} else {
 			$winners = [];
+            /* @var \Jvelletti\JvAdvent\Domain\Model\Winner $winner */
 			foreach ($this->winnerRepository->getWinnerlist($this->settings['year'], $limit) as $winner) {
 
                 $wunsch = $this->userRepository->findAnswer($winner->getFeuserUid(), $wunschTime , $this->settings['year']);
@@ -86,6 +87,8 @@ class WinnerController extends BaseController {
 					'points' => $winner->getPoints(),
 					'subpoints' => $winner->getSubpoints(),
 					'count' => $winner->getCount(),
+					'title' => $winner->getTitle(),
+					'description' => $winner->getDescShort(),
                     'wunsch' =>  ( $wunsch[0] ? $wunsch[0]->getAnswerUid() : 0 )  ,
 				];
 			}
